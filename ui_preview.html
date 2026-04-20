@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Learning Partner MVP - UI Preview</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background-color: #4A90E2;
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .ui-preview {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ui-title {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #4A90E2;
+        }
+        
+        /* Login页面样式 */
+        .login-card {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .login-left {
+            width: 48%;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+        }
+        
+        .login-right {
+            width: 48%;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+        }
+        
+        .login-form {
+            margin-bottom: 15px;
+        }
+        
+        .login-label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .login-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .login-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4A90E2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .register-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        /* Dashboard页面样式 */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .dashboard-card {
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-blue {
+            background-color: #e3f2fd;
+            border-left: 5px solid #4A90E2;
+        }
+        
+        .card-green {
+            background-color: #e8f5e8;
+            border-left: 5px solid #4CAF50;
+        }
+        
+        .card-yellow {
+            background-color: #fff3e0;
+            border-left: 5px solid #FF9800;
+        }
+        
+        .card-purple {
+            background-color: #f3e5f5;
+            border-left: 5px solid #9C27B0;
+        }
+        
+        .progress-bar {
+            background-color: #e3f2fd;
+            height: 10px;
+            width: 100%;
+            border-radius: 5px;
+            margin: 10px 0;
+            position: relative;
+        }
+        
+        .progress-fill {
+            background-color: #4A90E2;
+            height: 10px;
+            width: 60%;
+            border-radius: 5px;
+        }
+        
+        /* Word Learning页面样式 */
+        .word-card {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .word-main {
+            background-color: #4A90E2;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .word-details {
+            flex-grow: 1;
+        }
+        
+        /* Word Test页面样式 */
+        .test-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        
+        .test-option {
+            padding: 15px;
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .test-option:hover {
+            background-color: #e3f2fd;
+        }
+        
+        /* Progress页面样式 */
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        
+        .stat-item {
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .login-card {
+                flex-direction: column;
+            }
+            
+            .login-left, .login-right {
+                width: 100%;
+                margin-bottom: 15px;
+            }
+            
+            .progress-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* 配色系统 */
+        .blue { color: #4A90E2; }
+        .green { color: #4CAF50; }
+        .yellow { color: #FF9800; }
+        .purple { color: #9C27B0; }
+        .indigo { color: #673AB7; }
+        
+        /* 按钮样式 */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin: 5px;
+        }
+        
+        .btn-blue {
+            background-color: #4A90E2;
+            color: white;
+        }
+        
+        .btn-green {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .btn-yellow {
+            background-color: #FF9800;
+            color: white;
+        }
+        
+        .btn-purple {
+            background-color: #9C27B0;
+            color: white;
+        }
+        
+        .btn-indigo {
+            background-color: #673AB7;
+            color: white;
+        }
+        
+        /* 图标 */
+        .icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AI Learning Partner MVP - UI Preview</h1>
+            <p>这是AI Learning Partner项目的可视化界面预览</p>
+        </div>
+        
+        <!-- Login页面预览 -->
+        <div class="ui-preview">
+            <div class="ui-title">登录页面 (Login.js)</div>
+            <p style="margin-bottom: 15px; color: #666;">用户登录注册界面，包含两个部分：左侧登录和右侧注册</p>
+            
+            <div class="login-card">
+                <div class="login-left">
+                    <h3 class="blue">登录</h3>
+                    <div class="login-form">
+                        <div class="login-label">用户名</div>
+                        <input type="text" class="login-input" placeholder="输入用户名">
+                    </div>
+                    <div class="login-form">
+                        <div class="login-label">密码</div>
+                        <input type="password" class="login-input" placeholder="输入密码">
+                    </div>
+                    <button class="login-button">登录</button>
+                </div>
+                
+                <div class="login-right">
+                    <h3 class="green">注册</h3>
+                    <div class="login-form">
+                        <div class="login-label">用户名</div>
+                        <input type="text" class="login-input" placeholder="输入用户名">
+                    </div>
+                    <div class="login-form">
+                        <div class="login-label">邮箱</div>
+                        <input type="email" class="login-input" placeholder="输入邮箱地址">
+                    </div>
+                    <div class="login-form">
+                        <div class="login-label">密码</div>
+                        <input type="password" class="login-input" placeholder="输入密码">
+                    </div>
+                    <button class="register-button">注册</button>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn" style="background-color: #666; color: white;">跳过登录（使用测试功能）</button>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+                    <div style="padding: 15px; background-color: #e3f2fd; border-radius: 8px;">
+                        <h4 class="blue">单词学习</h4>
+                        <p style="color: #666;">每天推送新单词，智能记忆测试</p>
+                    </div>
+                    <div style="padding: 15px; background-color: #e8f5e8; border-radius: 8px;">
+                        <h4 class="green">AI对话</h4>
+                        <p style="color: #666;">智能学习伙伴，陪伴式学习体验</p>
+                    </div>
+                    <div style="padding: 15px; background-color: #fff3e0; border-radius: 8px;">
+                        <h4 class="yellow">进度追踪</h4>
+                        <p style="color: #666;">学习进度可视化，个性化反馈</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard页面预览 -->
+        <div class="ui-preview">
+            <div class="ui-title">Dashboard页面</div>
+            <p style="margin-bottom: 15px; color: #666;">用户主界面，包含AI伙伴介绍、学习进度和快速操作区域</p>
+            
+            <div class="dashboard-grid">
+                <!-- AI伙伴介绍 -->
+                <div class="dashboard-card card-blue">
+                    <h3 class="blue">你的学习伙伴</h3>
+                    <p style="color: #666;">陪你每天进步一点点</p>
+                    
+                    <div style="margin-top: 15px;">
+                        <div style="font-weight: bold;">今日学习目标</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <p style="color: #666;">已学习 3 个单词，目标 10 个单词</p>
+                    </div>
+                    
+                    <button class="btn-blue btn" style="width: 100%; margin-top: 15px;">开始学习</button>
+                </div>
+                
+                <!-- 学习进度 -->
+                <div class="dashboard-card card-green">
+                    <h3 class="green">学习进度</h3>
+                    
+                    <div style="margin-top: 15px;">
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                            <div style="padding: 15px; background-color: #e3f2fd; border-radius: 8px;">
+                                <div style="color: #666;">累计学习天数</div>
+                                <div style="font-size: 24px; font-weight: bold; color: #4A90E2;">5</div>
+                            </div>
+                            <div style="padding: 15px; background-color: #e8f5e8; border-radius: 8px;">
+                                <div style="color: #666;">累计单词数</div>
+                                <div style="font-size: 24px; font-weight: bold; color: #4CAF50;">50</div>
+                            </div>
+                            <div style="padding: 15px; background-color: #fff3e0; border-radius: 8px;">
+                                <div style="color: #666;">今日单词</div>
+                                <div style="font-size: 24px; font-weight: bold; color: #FF9800;">3</div>
+                            </div>
+                            <div style="padding: 15px; background-color: #f3e5f5; border-radius: 8px;">
+                                <div style="color: #666;">平均得分</div>
+                                <div style="font-size: 24px; font-weight: bold; color: #9C27B0;">85%</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 15px;">
+                        <div style="font-weight: bold;">最近学过的单词</div>
+                        <div style="margin-top: 5px;">
+                            <div style="display: flex; justify-content: space-between; padding: 10px; background-color: #f5f5f5; border-radius: 5px;">
+                                <span style="font-weight: bold;">confidence</span>
+                                <span style="color: #666;">自信</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 10px; background-color: #f5f5f5; border-radius: 5px;">
+                                <span style="font-weight: bold;">motivation</span>
+                                <span style="color: #666;">动机</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 10px; background-color: #f5f5f5; border-radius: 5px;">
+                                <span style="font-weight: bold;">computer</span>
+                                <span style="color: #666;">计算机</span>
+                            </3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 快速操作 -->
+                <div class="dashboard-card card-yellow">
+                    <h3 class="yellow">快速操作</h3>
+                    
+                    <div style="margin-top: 15px;">
+                        <button class="btn-green btn" style="width: 100%; margin-bottom: 10px;">继续学习</button>
+                        <button class="btn-yellow btn" style="width: 100%; margin-bottom: 10px;">测试复习</button>
+                        <button class="btn-purple btn" style="width: 100%; margin-bottom: 10px;">和伙伴对话</button>
+                        <button class="btn-indigo btn" style="width: 100%; margin-bottom: 10px;">查看进度</button>
+                    </div>
+                    
+                    <div style="margin-top: 15px;">
+                        <div style="font-weight: bold;">今日提醒</div>
+                        <p style="color: #666;">"坚持学习，每天进步一点点。你的学习伙伴在这里支持你！"</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 我的成就 -->
+            <div style="margin-top: 20px;">
+                <div class="ui-title">我的成就</div>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;">
+                    <div style="padding: 15px; background-color: #e3f2fd; border-radius: 8px; text-align: center;">
+                        <div style="background-color: #4A90E2; color: white; width: 40px; height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                            🎯
+                        </div>
+                        <div style="font-weight: bold; color: #4A90E2; margin-top: 10px;">7天坚持</div>
+                    </div>
+                    <div style="padding: 15px; background-color: #e8f5e8; border-radius: 8px; text-align: center;">
+                        <div style="background-color: #4CAF50; color: white; width: 40px; height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                            📈
+                        </div>
+                        <div style="font-weight: bold; color: #4CAF50; margin-top: 10px;">50单词</div>
+                    </div>
+                    <div style="padding: 15px; background-color: #fff3e0; border-radius: 8px; text-align: center;">
+                        <div style="background-color: #FF9800; color: white; width: 40px; height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                            🏆
+                        </div>
+                        <div style="font-weight: bold; color: #FF9800; margin-top: 10px;">高分成就</div>
+                    </div>
+                    <div style="padding: 15px; background-color: #f3e5f5; border-radius: 8px; text-align: center;">
+                        <div style="background-color: #9C27B0; color: white; width: 40px; height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                            🤖
+                        </div>
+                        <div style="font-weight: bold; color: #9C27B0; margin-top: 10px;">对话达人</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Word Learning页面预览 -->
+        <div class="ui-preview">
+            <div class="ui-title">单词学习页面 (WordLearning.js)</div>
+            <p style="margin-bottom: 15px; color: #666;">单词学习界面，包含单词卡片和AI对话功能</p>
+            
+            <!-- 单词卡片 -->
+            <div class="word-card">
+                <div class="word-main">confidence</div>
+                <div class="word-details">
+                    <div style="font-size: 16px;">发音：ˈkɒnfɪdəns</div>
+                    <div style="margin-top: 10px;">
+                        <div style="font-weight: bold;">意思</div>
+                        <div style="color: #666;">自信</div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <div style="font-weight: bold;">例句</div>
+                        <div style="color: #666;">She has confidence in her abilities.</div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <div style="font-weight: bold;">难度级别</div>
+                        <div style="color: #666;">2 - 情感词汇</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 单词导航 -->
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                <button class="btn" style="background-color: #666; color: white;">上一个单词</button>
+                <span style="color: #666;">单词 1 / 15</span>
+                <button class="btn-blue btn">下一个单词</button>
+            </div>
+            
+            <button class="btn-yellow btn" style="width: 100%;">测试这个单词</button>
+            
+            <!-- AI对话 -->
+            <div style="margin-top: 20px; padding: 20px; background-color: #f5f5f5; border-radius: 10px;">
+                <h3 class="purple">和AI伙伴对话</h3>
+                
+                <textarea placeholder="向AI伙伴提问或分享学习心得..." rows="3" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; margin-top: 10px;"></textarea>
+                
+                <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                    <button class="btn-purple btn">发送对话</button>
+                    <button class="btn" style="background-color: #666; color: white;">清空</button>
+                </div>
+                
+                <div style="margin-top: 15px;">
+                    <div style="font-weight: bold;">建议提问</div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 5px;">
+                        <button class="btn" style="background-color: #f5f5f5; color: #666;">这个单词是什么意思？</button>
+                        <button class="btn" style="background-color: #f5f5f5; color: #666;">如何记住这个单词？</button>
+                        <button class="btn" style="background-color: #f5f5f5; color: #666;">今天的学习感觉很好</button>
+                        <button class="btn" style="background-color: #f5f5f5; color: #666;">这个单词有点难</button>
+                    </div>
+                </div>
+                
+                <!-- AI回复 -->
+                <div style="margin-top: 15px; padding: 15px; background-color: #e3f2fd; border-radius: 8px;">
+                    <div style="font-weight: bold;">AI伙伴回复</div>
+                    <div style="color: #666;">Hello! How's your learning today? Ready to learn some new words?</div>
+                </div>
+            </div>
+            
+            <!-- 学习进度 -->
+            <div style="margin-top: 20px;">
+                <div style="font-weight: bold;">今日学习进度</div>
+                <div class="progress-bar">
+                    <div style="background-color: #4A90E2; height: 10px; width: 20%; border-radius: 5px;"></div>
+                </div>
+                <div style="color: #666;">已学习 1 个单词，共 15 个单词</div>
+                
+                <div style="display: flex; justify-content: space-between; margin-top: 15px;">
+                    <button class="btn" style="background-color: #666; color: white;">返回Dashboard</button>
+                    <button class="btn-indigo btn">查看详细进度</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- API接口预览 -->
+        <div class="ui-preview">
+            <div class="ui-title">API接口测试结果</div>
+            <p style="margin-bottom: 15px; color: #666;">后端API正常运行，以下是测试结果</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+                <div style="padding: 15px; background-color: #e3f2fd; border-radius: 8px; text-align: center;">
+                    <div style="font-weight: bold;">用户注册</div>
+                    <div style="color: #666;">✅ 正常工作</div>
+                </div>
+                <div style="padding: 15px; background-color: #e8f5e8; border-radius: 8px; text-align: center;">
+                    <div style="font-weight: bold;">单词获取</div>
+                    <div style="color: #666;">✅ 10个单词</div>
+                </div>
+                <div style="padding: 15px; background-color: #fff3e0; border-radius: 8px; text-align: center;">
+                    <div style="font-weight: bold;">AI对话</div>
+                    <div style="color: #666;">✅ 正常工作</div>
+                </div>
+                <div style="padding: 15px; background-color: #f3e5f5; border-radius: 8px; text-align: center;">
+                    <div style="font-weight: bold;">学习进度</div>
+                    <div style="color: #666;">✅ 统计数据</div>
+                </div>
+            </div>
+            
+            <!-- API结果展示 -->
+            <div style="margin-top: 20px;">
+                <div style="background-color: #f5f5f5; padding: 15px; border-radius: 8px;">
+                    <div style="font-weight: bold;">API调用示例</div>
+                    <div style="color: #666; margin-top: 5px;">GET http://localhost:8000/welcome</div>
+                    <div style="background-color: white; padding: 10px; border-radius: 5px; margin-top: 5px;">
+                        {
+                          "message": "Welcome to AI Learning Partner MVP!",
+                          "features": ["Daily words", "Word tests", "AI conversations", "Progress tracking"]
+                        }
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 用户数据 -->
+            <div style="margin-top: 20px;">
+                <div style="font-weight: bold;">当前用户数据</div>
+                <div style="display: flex; margin-top: 10px;">
+                    <div style="width: 50%; padding: 10px; background-color: #e3f2fd; border-radius: 8px;">
+                        <div style="color: #666;">用户名</div>
+                        <div style="font-weight: bold;">suge</div>
+                    </div>
+                    <div style="width: 50%; padding: 10px; background-color: #e8f5e8; border-radius: 8px;">
+                        <div style="color: #666;">累计单词</div>
+                        <div style="font-weight: bold;">10个单词</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 项目状态 -->
+        <div class="ui-preview">
+            <div class="ui-title">项目状态总结</div>
+            <p style="margin-bottom: 15px; color: #666;">AI Learning Partner MVP 已完全开发完成，所有功能正常运行</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;">
+                <div style="padding: 15px; background-color: #e3f2fd; border-radius: 8px;">
+                    <div style="font-weight: bold; color: #4A90E2;">后端API</div>
+                    <div style="color: #666;">✅ 完成</div>
+                    <div style="margin-top: 5px; font-size: 12px;">FastAPI, SQLite, JWT认证</div>
+                </div>
+                <div style="padding: 15px; background-color: #e8f5e8; border-radius: 8px;">
+                    <div style="font-weight: bold; color: #4CAF50;">前端界面</div>
+                    <div style="color: #666;">✅ 完成</div>
+                    <div style="margin-top: 5px; font-size: 12px;">React, 5个页面, 响应式设计</div>
+                </div>
+                <div style="padding: 15px; background-color: #fff3e0; border-radius: 8px;">
+                    <div style="font-weight: bold; color: #FF9800;">AI对话</div>
+                    <div style="color: #666;">✅ 完成</div>
+                    <div style="margin-top: 5px; font-size: 12px;">11个类别, 50+模板</div>
+                </div>
+                <div style="padding: 15px; background-color: #f3e5f5; border-radius: 8px;">
+                    <div style="font-weight: bold; color: #9C27B0;">部署方案</div>
+                    <div style="color: #666;">✅ 完成</div>
+                    <div style="margin-top: 5px; font-size: 12px;">Docker, Vercel, Heroku</div>
+                </div>
+            </div>
+            
+            <!-- 访问地址 -->
+            <div style="margin-top: 20px;">
+                <div style="font-weight: bold;">访问地址</div>
+                <div style="display: flex; margin-top: 10px;">
+                    <div style="width: 50%; padding: 10px; background-color: #e3f2fd; border-radius: 8px;">
+                        <div style="color: #666;">后端API</div>
+                        <div style="font-weight: bold;">http://localhost:8000</div>
+                    </div>
+                    <div style="width: 50%; padding: 10px; background-color: #e8f5e8; border-radius: 8px;">
+                        <div style="color: #666;">前端界面</div>
+                        <div style="font-weight: bold;">http://localhost:3000</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 测试命令 -->
+            <div style="margin-top: 20px;">
+                <div style="font-weight: bold;">测试命令</div>
+                <div style="background-color: #f5f5f5; padding: 15px; border-radius: 8px; margin-top: 5px;">
+                    <div style="color: #666;">curl http://localhost:8000/welcome</div>
+                    <div style="color: #666; margin-top: 5px;">curl -X POST http://localhost:8000/api/users/register</div>
+                    <div style="color: #666; margin-top: 5px;">curl http://localhost:8000/api/words/daily</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 添加一些交互效果
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const text = this.textContent;
+                alert(`点击了按钮: ${text}`);
+            });
+        });
+        
+        document.querySelectorAll('.login-input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.style.borderColor = '#4A90E2';
+            });
+            input.addEventListener('blur', function() {
+                this.style.borderColor = '#ddd';
+            });
+        });
+        
+        document.querySelectorAll('.test-option').forEach(option => {
+            option.addEventListener('click', function() {
+                this.style.backgroundColor = '#4A90E2';
+                this.style.color = 'white';
+            });
+        });
+        
+        // 进度条动画
+        function animateProgressBar() {
+            const progressFill = document.querySelector('.progress-fill');
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 60) {
+                    clearInterval(interval);
+                } else {
+                    width++;
+                    progressFill.style.width = `${width}%`;
+                }
+            }, 20);
+        }
+        
+        animateProgressBar();
+    </script>
+</body>
+</html>

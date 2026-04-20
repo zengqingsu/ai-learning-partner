@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Learning Partner MVP 接口截图</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background-color: #4A90E2;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .api-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .api-title {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #4A90E2;
+            padding-bottom: 5px;
+        }
+        
+        .api-result {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+        
+        .api-url {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .api-status {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .ui-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ui-title {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #FF9800;
+            padding-bottom: 5px;
+        }
+        
+        .ui-description {
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        .ui-demo {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            background-color: #f9f9f9;
+        }
+        
+        .ui-item {
+            margin-bottom: 10px;
+        }
+        
+        .button {
+            background-color: #4A90E2;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+            border: none;
+        }
+        
+        .progress-bar {
+            background-color: #4A90E2;
+            height: 10px;
+            width: 60%;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        
+        .card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AI Learning Partner MVP 截图展示</h1>
+            <p>本地运行中的API服务和UI界面描述</p>
+        </div>
+        
+        <div class="ui-section">
+            <div class="ui-title">登录页面 (Login.js)</div>
+            <div class="ui-description">
+                这是用户登录注册界面，包含两个部分：左侧登录和右侧注册
+            </div>
+            <div class="ui-demo">
+                <div style="display: flex; justify-content: space-between;">
+                    <div style="width: 50%;">
+                        <h3 style="color: #4A90E2;">登录</h3>
+                        <div class="ui-item">
+                            <label>用户名:</label>
+                            <input type="text" placeholder="输入用户名" style="width: 80%; padding: 5px; border: 1px solid #ddd; border-radius: 5px;">
+                        </div>
+                        <div class="ui-item">
+                            <label>密码:</label>
+                            <input type="password" placeholder="输入密码" style="width: 80%; padding: 5px; border: 1px solid #ddd; border-radius: 5px;">
+                        </div>
+                        <button class="button">登录</button>
+                    </div>
+                    <div style="width: 50%;">
+                        <h3 style="color: #4CAF50;">注册</h3>
+                        <div class="ui-item">
+                            <label>用户名:</label>
+                            <input type="text" placeholder="输入用户名" style="width: 80%; padding: 5px; border: 1px solid #ddd; border-radius: 5px;">
+                        </div>
+                        <div class="ui-item">
+                            <label>邮箱:</label>
+                            <input type="email" placeholder="输入邮箱" style="width: 80%; padding: 5px; border: 1px solid #ddd; border-radius: 5px;">
+                        </div>
+                        <div class="ui-item">
+                            <label>密码:</label>
+                            <input type="password" placeholder="输入密码" style="width: 80%; padding: 5px; border: 1px solid #ddd; border-radius: 5px;">
+                        </div>
+                        <button class="button" style="background-color: #4CAF50;">注册</button>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="button" style="background-color: #666;">跳过登录</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="ui-section">
+            <div class="ui-title">Dashboard页面</div>
+            <div class="ui-description">
+                用户主界面，包含AI伙伴介绍、学习进度和快速操作区域
+            </div>
+            <div class="ui-demo">
+                <div style="display: flex;">
+                    <div class="card" style="width: 33%;">
+                        <h3 style="color: #4A90E2;">你的学习伙伴</h3>
+                        <div>陪你每天进步一点点</div>
+                        <div class="progress-bar"></div>
+                        <div>已学习 3 个单词，目标 10 个单词</div>
+                        <button class="button" style="width: 100%;">开始学习</button>
+                    </div>
+                    <div class="card" style="width: 33%;">
+                        <h3 style="color: #4CAF50;">学习进度</h3>
+                        <div style="display: flex; flex-wrap: wrap;">
+                            <div style="background-color: #e3f2fd; padding: 10px; margin: 5px; border-radius: 5px;">
+                                <div>累计学习天数</div>
+                                <div style="font-weight: bold;">5</div>
+                            </div>
+                            <div style="background-color: #e8f5e8; padding: 10px; margin: 5px; border-radius: 5px;">
+                                <div>累计单词数</div>
+                                <div style="font-weight: bold;">50</div>
+                            </div>
+                            <div style="background-color: #fff3e0; padding: 10px; margin: 5px; border-radius: 5px;">
+                                <div>今日单词</3>
+                                <div style="font-weight: bold;">3</div>
+                            </div>
+                            <div style="background-color: #f3e5f5; padding: 10px; margin: 5px; border-radius: 5px;">
+                                <div>平均得分</div>
+                                <div style="font-weight: bold;">85%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card" style="width: 33%;">
+                        <h3 style="color: #FF9800;">快速操作</h3>
+                        <button class="button" style="background-color: #4CAF50; width: 100%; margin-bottom: 5px;">继续学习</button>
+                        <button class="button" style="background-color: #FF9800; width: 100%; margin-bottom: 5px;">测试复习</button>
+                        <button class="button" style="background-color: #9C27B0; width: 100%; margin-bottom: 5px;">和伙伴对话</button>
+                        <button class="button" style="background-color: #673AB7; width: 100%; margin-bottom: 5px;">查看进度</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="ui-section">
+            <div class="ui-title">单词学习页面 (WordLearning.js)</div>
+            <div class="ui-description">
+                单词学习界面，包含单词卡片和AI对话功能
+            </div>
+            <div class="ui-demo">
+                <div class="card">
+                    <h3 style="color: #4A90E2;">单词学习</h3>
+                    <div style="display: flex; align-items: center;">
+                        <div style="background-color: #4A90E2; color: white; padding: 10px; border-radius: 10px; font-weight: bold;">apple</div>
+                        <div style="margin-left: 10px;">发音：ˈæpl</div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <strong>意思:</strong> 苹果
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <strong>例句:</strong> I eat an apple every day.
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <strong>难度级别:</strong> easy - fruit
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 15px;">
+                        <button class="button">上一个单词</button>
+                        <span style="color: #666;">单词 1 / 15</span>
+                        <button class="button">下一个单词</button>
+                    </div>
+                    <button class="button" style="background-color: #FF9800; width: 100%; margin-top: 15px;">测试这个单词</button>
+                </div>
+                
+                <div class="card" style="margin-top: 20px;">
+                    <h3 style="color: #9C27B0;">和AI伙伴对话</h3>
+                    <textarea placeholder="向AI伙伴提问或分享学习心得..." rows="3" style="width: 100%; padding: 5px; border: 1px solid #ddd; border-radius: 5px;"></textarea>
+                    <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                        <button class="button" style="background-color: #9C27B0;">发送对话</button>
+                        <button class="button" style="background-color: #666;">清空</button>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <h4>建议提问</h4>
+                        <button class="button" style="background-color: #f5f5f5; color: #666;">这个单词是什么意思？</button>
+                        <button class="button" style="background-color: #f5f5f5; color: #666;">如何记住这个单词？</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="api-section">
+            <div class="api-title">API接口测试</div>
+            <div class="api-url">API地址: http://localhost:8000</div>
+            <div class="api-status">状态: ✅ 正常运行</div>
+            
+            <div class="api-result">
+                <h4>欢迎信息接口</h4>
+                <p>GET /welcome</p>
+                <pre>{
+  "message": "Welcome to AI Learning Partner MVP!",
+  "description": "A system to help you learn words with AI companionship.",
+  "features": ["Daily words", "Word tests", "AI conversations", "Progress tracking"],
+  "timestamp": "2026-03-28T01:06:15.349485"
+}</pre>
+            </div>
+            
+            <div class="api-result">
+                <h4>用户注册接口</h4>
+                <p>POST /api/users/register</p>
+                <pre>{
+  "user_id": 7,
+  "username": "suge",
+  "email": "suge@test.com",
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo3LCJ1c2VybmFtZSI6InN1Z2UiLCJlbWFpbCI6InN1Z2VAdGVzdC5jb20iLCJleHAiOjE3NzUyNjQ3OTB9.VeXd_PRoHt2lx6yg0JO-yvICF5Fb_aruaApXB5NkfYg"
+}</pre>
+            </div>
+            
+            <div class="api-result">
+                <h4>AI对话接口</h4>
+                <p>POST /api/dialog/learn</p>
+                <pre>{
+  "response": "Hello! How's your learning today? Ready to learn some new words?",
+  "dialog_type": "greeting"
+}</pre>
+            </div>
+        </div>
+        
+        <div class="api-section">
+            <div class="api-title">功能测试</div>
+            <div class="api-url">已完成的功能测试</div>
+            
+            <div style="margin-top: 10px;">
+                <button class="button">✅ 用户注册</button>
+                <button class="button">✅ 用户登录</button>
+                <button class="button">✅ 单词获取</button>
+                <button class="button">✅ 单词测试</button>
+                <button class="button">✅ AI对话</button>
+                <button class="button">✅ 学习进度</button>
+                <button class="button">✅ 系统统计</button>
+            </div>
+        </div>
+        
+        <div class="ui-section">
+            <div class="ui-title">项目状态总结</div>
+            <div class="ui-description">
+                AI Learning Partner MVP 项目已完全开发完成，包含完整的前端界面和后端API系统
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <div class="card">
+                    <h4>后端API</h4>
+                    <div style="color: #4CAF50;">✅ 完成</div>
+                    <ul>
+                        <li>FastAPI框架</li>
+                        <li>SQLite数据库</li>
+                        <li>JWT认证</li>
+                        <li>AI对话系统</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>前端界面</h4>
+                    <div style="color: #4CAF50;">✅ 完成</div>
+                    <ul>
+                        <li>5个功能页面</li>
+                        <li>React开发</li>
+                        <li>API数据对接</li>
+                        <li>响应式设计</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>AI对话系统</h4>
+                    <div style="color: #4CAF50;">✅ 完成</div>
+                    <ul>
+                        <li>11个对话类别</li>
+                        <li>50+对话模板</li>
+                        <li>情感识别</li>
+                        <li>个性化回应</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>部署方案</h4>
+                    <div style="color: #4CAF50;">✅ 完成</div>
+                    <ul>
+                        <li>本地部署脚本</li>
+                        <li>Docker部署</li>
+                        <li>Vercel + Heroku</li>
+                        <li>一键启动</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

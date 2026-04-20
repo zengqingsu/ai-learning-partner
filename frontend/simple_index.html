@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Learning Partner</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background-color: #4A90E2;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #357ABD;
+        }
+        .input {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            width: 100%;
+        }
+        .progress-bar {
+            height: 10px;
+            background-color: #4A90E2;
+            border-radius: 5px;
+        }
+        .navbar {
+            background-color: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="navbar">
+            <h1>AI Learning Partner MVP</h1>
+        </div>
+        
+        <div class="card">
+            <h2>欢迎使用AI学习伙伴MVP</h2>
+            <p>这是一个简单的学习平台，帮助你学习英语单词。</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>API服务状态</h3>
+                    <p>后端API已启动：http://localhost:8000</p>
+                </div>
+                
+                <div class="card">
+                    <h3>核心功能</h3>
+                    <ul>
+                        <li>每日单词推送</li>
+                        <li>单词记忆测试</li>
+                        <li>AI对话伙伴</li>
+                        <li>学习进度追踪</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>API接口</h3>
+                    <p>已完成的API接口：</p>
+                    <ul>
+                        <li>用户注册</li>
+                        <li>用户登录</li>
+                        <li>每日单词获取</li>
+                        <li>单词测试</li>
+                        <1i>AI对话</li>
+                        <li>学习进度</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>测试API接口</h2>
+            <div class="api-tests">
+                <button class="btn btn-primary" onclick="testWelcome()">测试欢迎接口</button>
+                <button class="btn btn-primary" onclick="testRegister()">测试注册接口</button>
+                <button class="btn btn-primary" onclick="testLogin()">测试登录接口</button>
+                <button class="btn btn-primary" onclick="testWords()">测试单词接口</button>
+                <button class="btn btn-primary" onclick="testDialog()">测试对话接口</button>
+            </div>
+            <div id="test-results"></div>
+        </div>
+        
+        <div class="card">
+            <h2>启动前端</h2>
+            <p>请使用以下命令启动前端：</p>
+            <pre>npm start --prefix frontend</pre>
+            <p>或者使用快速启动脚本：</p>
+            <pre>./scripts/quick_start.sh</pre>
+        </div>
+    </div>
+    
+    <script>
+        function testWelcome() {
+            fetch('http://localhost:8000/welcome')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('test-results').innerHTML = 
+                        `<p>欢迎接口测试成功: ${data.message}</p>`;
+                })
+                .catch(error => {
+                    document.getElementById('test-results').innerHTML = 
+                        `<p>测试失败: ${error}</p>`;
+                });
+        }
+        
+        function testRegister() {
+            fetch('http://localhost:8000/api/users/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    username: 'testuser2',
+                    email: 'test2@example.com',
+                    password: 'password123'
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('test-results').innerHTML = 
+                        `<p>注册接口测试成功: ${data.username} 注册成功</p>`;
+                })
+                .catch(error => {
+                    document.getElementById('test-results').innerHTML = 
+                        `<p>测试失败: ${error}</p>`;
+                });
+        }
+        
+        function testLogin() {
+            fetch('http://localhost:8000/api/users/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    username: 'testuser_1',
+                    password: 'test_hash_1'
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('test-results').innerHTML = 
+                        `<p>登录接口测试成功: ${data.username} 登录成功</p>`;
+                })
+                .catch(error => {
+                    document.getElementById('test-results').innerHTML = 
+                        `<p>测试失败: ${error}</p>`;
+                });
+        }
+        
+        function testWords() {
+            fetch('http://localhost:8000/api/users/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    username: 'testuser_1',
+                    password: 'test_hash_1'
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    const token = data.token;
+                    fetch('http://localhost:8000/api/words/daily', {
+                        headers: { 'Authorization': 'Bearer ' + token }
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            document.getElementById('test-results').innerHTML = 
+                                `<p>单词接口测试成功: 获取到 ${data.count} 个单词</p>`;
+                        })
+                        .catch(error => {
+                            document.getElementById('test-results').innerHTML = 
+                                `<p>单词接口测试失败: ${error}</p>`;
+                        });
+                })
+                .catch(error => {
+                    document.getElementById('test-results').innerHTML = 
+                        `<p>登录失败: ${error}</p>`;
+                });
+        }
+        
+        function testDialog() {
+            fetch('http://localhost:8000/api/users/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    username: 'testuser_1',
+                    password: 'test_hash_1'
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    const token = data.token;
+                    fetch('http://localhost:8000/api/dialog/learn', {
+                        method: 'POST',
+                        headers: { 
+                            'Content-Type': 'application/json',
+                            'Authorization': 'Bearer ' + token
+                        },
+                        body: JSON.stringify({
+                            input: '你好'
+                        })
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            document.getElementById('test-results').innerHTML = 
+                                `<p>对话接口测试成功: AI回应: ${data.response}</p>`;
+                        })
+                        .catch(error => {
+                            document.getElementById('test-results').innerHTML = 
+                                `<p>对话接口测试失败: ${error}</p>`;
+                        });
+                })
+                .catch(error => {
+                    document.getElementById('test-results').innerHTML = 
+                        `<p>登录失败: ${error}</p>`;
+                });
+        }
+    </script>
+</body>
+</html>

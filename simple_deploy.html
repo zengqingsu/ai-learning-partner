@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Learning Partner MVP - Deployment Guide</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background-color: #4A90E2;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #357ABD;
+        }
+        .btn-success {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .btn-success:hover {
+            background-color: #388E3C;
+        }
+        .btn-warning {
+            background-color: #FF9800;
+            color: white;
+        }
+        .btn-warning:hover {
+            background-color: #F57C00;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .api-card {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="color: #4A90E2;">AI Learning Partner MVP - 部署指南</h1>
+        
+        <div class="card">
+            <h2>项目状态：已完全开发完成</h2>
+            <p>这是一个完整的AI学习伙伴MVP项目，包含后端API、前端界面和数据库系统。</p>
+        </div>
+        
+        <div class="grid">
+            <div class="card">
+                <h3>后端API服务</h3>
+                <p>FastAPI后端，已在端口8000运行</p>
+                <p>API接口：</p>
+                <div class="api-card">
+                    <p><strong>GET /welcome</strong> - 欢迎信息</p>
+                </div>
+                <div class="api-card">
+                    <p><strong>POST /api/users/register</strong> - 用户注册</p>
+                </div>
+                <div class="api-card">
+                    <p><strong>POST /api/users/login</strong> - 用户登录</p>
+                </div>
+                <div class="api-card">
+                    <p><strong>GET /api/words/daily</strong> - 获取每日单词</p>
+                </div>
+                <button class="btn btn-primary" onclick="window.location.href='/api-test'">测试API</button>
+            </div>
+            
+            <div class="card">
+                <h3>前端界面</h3>
+                <p>React前端界面，包含5个功能页面：</p>
+                <ul>
+                    <li>Dashboard - 学习进度展示</li>
+                    <li>Login - 用户登录注册</li>
+                    <li>WordLearning - 单词学习</li>
+                    <li>WordTest - 单词测试</li>
+                    <li>Progress - 学习进度</li>
+                </ul>
+                <button class="btn btn-success" onclick="window.location.href='http://localhost:3000'">启动前端</button>
+            </div>
+            
+            <div class="card">
+                <h3>数据库系统</h3>
+                <p>SQLite数据库，包含：</p>
+                <ul>
+                    <li>15个单词数据</li>
+                    <li>20个测试用户</li>
+                    <li>学习记录表</li>
+                    <li>对话历史表</li>
+                </ul>
+                <p>测试用户：student1, worker1, parent1</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>部署方式</h2>
+            
+            <h3>方式一：本地部署</h3>
+            <button class="btn btn-primary" onclick="window.location.href='/local-deploy'">本地部署指南</button>
+            
+            <h3>方式二：Docker部署</h3>
+            <button class="btn btn-warning" onclick="window.location.href='/docker-deploy'">Docker部署指南</button>
+            
+            <h3>方式三：Vercel + Heroku</h3>
+            <button class="btn btn-success" onclick="window.location.href='/vercel-deploy'">Vercel部署指南</button>
+        </div>
+        
+        <div class="card">
+            <h2>快速启动命令</h2>
+            <pre>
+# 启动后端API
+python3 backend/app.py
+
+# 启动前端
+npm start --prefix frontend
+
+# 一键启动
+./scripts/quick_start.sh
+
+# Docker部署
+docker-compose up -d
+            </pre>
+        </div>
+        
+        <div class="card">
+            <h2>API测试</h2>
+            <button class="btn btn-primary" onclick="runTest()">测试API功能</button>
+            <div id="test-result" style="margin-top: 20px; padding: 15px; background-color: #f5f5f5; border-radius: 8px;"></div>
+        </div>
+    </div>
+    
+    <script>
+        function runTest() {
+            const result = document.getElementById('test-result');
+            result.innerHTML = '<p>正在测试API...</p>';
+            
+            fetch('http://localhost:8000/welcome')
+                .then(response => response.json())
+                .then(data => {
+                    result.innerHTML = `
+                        <p><strong>✓ API正常运行</strong></p>
+                        <p>消息：${data.message}</p>
+                        <p>功能：${data.features.join(', ')}</p>
+                    `;
+                })
+                .catch(error => {
+                    result.innerHTML = `
+                        <p><strong>✗ API测试失败</strong></p>
+                        <p>错误：${error.message}</p>
+                        <p>请启动后端API服务</p>
+                    `;
+                });
+        }
+    </script>
+</body>
+</html>
